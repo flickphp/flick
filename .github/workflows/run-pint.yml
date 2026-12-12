@@ -13,6 +13,17 @@ on:
       - '.github/workflows/run-pint.yml'
       - 'pint.json'
       - 'composer.json'
+  # Pull requests get the same filter. Every change reaches main through a
+  # pull request (2026-12-12), so this is where a change is tested before it
+  # merges; the push run above re-checks main after the merge.
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**.php'
+      - '.github/workflows/run-pint.yml'
+      - 'pint.json'
+      - 'composer.json'
 
 # No `permissions:` block, deliberately. This job reports; it does not write.
 # It used to run Pint in fix mode with `contents: write` and auto-commit the
