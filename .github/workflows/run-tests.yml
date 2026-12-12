@@ -15,6 +15,17 @@ on:
       - '.github/workflows/run-tests.yml'
       - 'phpunit.xml.dist'
       - 'composer.json'
+  # Pull requests get the same filter. Every change reaches main through a
+  # pull request (2026-12-12), so this is where a change is tested before it
+  # merges; the push run above re-checks main after the merge.
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**.php'
+      - '.github/workflows/run-tests.yml'
+      - 'phpunit.xml.dist'
+      - 'composer.json'
 
 jobs:
   test:
