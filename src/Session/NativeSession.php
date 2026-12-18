@@ -28,7 +28,7 @@ class NativeSession implements SessionInterface
     /**
      * The $_SESSION key all Flick data lives under.
      */
-    private const NAMESPACE = 'flick';
+    private const SESSION_KEY = 'flick';
 
     protected RequestInterface $request;
 
@@ -85,12 +85,12 @@ class NativeSession implements SessionInterface
      */
     public function setValue(string $key, mixed $value): void
     {
-        if (! is_array($_SESSION[self::NAMESPACE] ?? null)) {
+        if (! is_array($_SESSION[self::SESSION_KEY] ?? null)) {
             // repair a corrupted bag on write - writes dirty the session anyway
-            $_SESSION[self::NAMESPACE] = [];
+            $_SESSION[self::SESSION_KEY] = [];
         }
 
-        $_SESSION[self::NAMESPACE][$key] = $value;
+        $_SESSION[self::SESSION_KEY][$key] = $value;
     }
 
     /**
@@ -116,8 +116,8 @@ class NativeSession implements SessionInterface
      */
     public function deleteValue(string $key): void
     {
-        if (is_array($_SESSION[self::NAMESPACE] ?? null)) {
-            unset($_SESSION[self::NAMESPACE][$key]);
+        if (is_array($_SESSION[self::SESSION_KEY] ?? null)) {
+            unset($_SESSION[self::SESSION_KEY][$key]);
         }
     }
 
@@ -126,7 +126,7 @@ class NativeSession implements SessionInterface
      */
     public function destroy(): void
     {
-        unset($_SESSION[self::NAMESPACE]);
+        unset($_SESSION[self::SESSION_KEY]);
     }
 
     /**
@@ -141,14 +141,14 @@ class NativeSession implements SessionInterface
      * A read-only view of the Flick bag. One place owns the shape — the six
      * accessors used to restate it with four different guard levels, so a
      * corrupted (non-array) bag meant a TypeError from some and silence from
-     * others (audit 2026-08-15, A11). NEVER vivifies $_SESSION[NAMESPACE]:
+     * others (audit 2026-08-15, A11). NEVER vivifies $_SESSION[SESSION_KEY]:
      * a pure-read request must not dirty the session.
      *
      * @return array<string, mixed>
      */
     private function bag(): array
     {
-        $bag = $_SESSION[self::NAMESPACE] ?? [];
+        $bag = $_SESSION[self::SESSION_KEY] ?? [];
 
         return is_array($bag) ? $bag : [];
     }

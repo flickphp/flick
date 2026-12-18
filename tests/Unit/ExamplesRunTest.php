@@ -60,9 +60,14 @@ it('runs without error', function (string $file) {
 
     // A warning or deprecation is drift too: the example is telling a reader to
     // write something the library no longer wants.
+    //
+    // Not `->not->toContain($signal, $message)`: Pest's toContain() takes any
+    // number of needles and has no message parameter, so the message became a
+    // second needle, and the negation passed whenever the output lacked either
+    // string. The message never appears in the output, so the check could not
+    // fail; it let PHP 8.6's deprecation of `const NAMESPACE` through.
     foreach (['Fatal error', 'Warning:', 'Deprecated:', 'Uncaught'] as $signal) {
-        expect($result['output'])->not->toContain(
-            $signal,
+        expect(str_contains($result['output'], $signal))->toBeFalse(
             "examples/{$file} emitted a {$signal}\n".$result['output']
         );
     }
