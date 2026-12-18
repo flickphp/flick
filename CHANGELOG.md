@@ -2,6 +2,15 @@
 
 All notable changes to `flick` will be documented in this file
 
+## v1.1.2 - 2026-12-18
+
+### What's Changed
+
+No breaking changes.
+
+- Fixed a PHP 8.6 deprecation warning from the native session class. When PHP was set to print warnings on the page, the warning could stop the session from starting.
+- Added PHP 8.6 to the versions Flick is tested on.
+
 ## v1.1.1 - 2026-10-10
 
 ### Potentially Breaking Changes
